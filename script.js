@@ -31,7 +31,7 @@
 
     // ===== 3. Typing Effect =====
     const typingElement = document.querySelector('.typing');
-    const text = "Anas MOUHTAJ";
+    const text = "I'm Anas MOUHTAJ";
     let index = 0;
 
     function typeWriter() {
