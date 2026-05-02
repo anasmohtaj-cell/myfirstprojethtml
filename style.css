@@ -6,20 +6,44 @@
 }
 
 /* ===== Body ===== */
+:root {
+    --bg:       #080B14;
+    --bg2:      #0F1525;
+    --accent:   #FF4D6D;
+    --accent2:  #FFB347;
+    --text:     #E8EAF0;
+    --muted:    #7A809A;
+    --border:   rgba(255,255,255,0.08);
+}
 body {
-    background-color: #0d1117;
-    color: #c9d1d9;
-    font-family: 'Segoe UI', Tahoma, sans-serif;
+    background-color: var(--bg);
+    color: var(--text);
+    font-family: 'Inter', sans-serif;
     line-height: 1.8;
 }
+/* ===== Hero Gradient ===== */
+.hero {
+    background: linear-gradient(135deg, #0d1117 0%, #0d1f3c 50%, #0d1117 100%);
+    background-size: 300% 300%; /* حجم أكبر للتدرج */
+    animation: gradientMove 8s ease infinite;
+    min-height: 100vh; /* تأخذ 80% من طول الشاشة */
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 60px 20px;
+}
 
+@keyframes gradientMove {
+    0%   { background-position: 0% 50%; }
+    50%  { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
 /* ===== النافبار ===== */
 nav {
     display: flex;
     justify-content: space-between;
     align-items: center;
     padding: 20px 40px;
-    background-color: #161b22;
     border-bottom: 1px solid #30363d;
     position: sticky;
     top: 0;
@@ -153,7 +177,31 @@ section {
     color: #58a6ff;
     background-color: transparent;
 }
+/* ===== Social Links ===== */
+.social-links {
+    display: flex;
+    gap: 12px;
+    margin-top: 20px;
+    flex-wrap: wrap;
+}
 
+.social-btn {
+    display: inline-block;
+    padding: 8px 18px;
+    border: 1px solid #30363d;
+    border-radius: 8px;
+    color: #8b949e;
+    font-size: 0.88rem;
+    text-decoration: none;
+    transition: all 0.3s;
+}
+
+.social-btn:hover {
+    border-color: #58a6ff;
+    color: #58a6ff;
+    background-color: rgba(88, 166, 255, 0.1);
+    transform: translateY(-2px);
+}
 /* ===== About ===== */
 .about-content p {
     margin-bottom: 30px;
@@ -200,7 +248,68 @@ p {
     margin-bottom: 12px;
     font-size: 1.05rem;
 }
+/* ===== Timeline ===== */
+.timeline {
+    position: relative;
+    padding-left: 30px;
+}
 
+.timeline::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    width: 2px;
+    background: linear-gradient(180deg, #238636, #58a6ff);
+}
+
+.timeline-item {
+    position: relative;
+    margin-bottom: 35px;
+}
+
+.timeline-dot {
+    position: absolute;
+    left: -38px;
+    top: 5px;
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    background: #58a6ff;
+    border: 2px solid #0d1117;
+    box-shadow: 0 0 8px rgba(88, 166, 255, 0.5);
+}
+
+.timeline-content {
+    background: #161b22;
+    border: 1px solid #30363d;
+    border-radius: 12px;
+    padding: 18px 22px;
+    transition: border-color 0.3s;
+}
+
+.timeline-content:hover {
+    border-color: #58a6ff;
+}
+
+.timeline-date {
+    color: #58a6ff;
+    font-size: 0.85rem;
+    font-weight: 500;
+    display: block;
+    margin-bottom: 6px;
+}
+
+.timeline-content h3 {
+    margin-bottom: 4px;
+}
+
+.timeline-content p {
+    color: #8b949e;
+    font-size: 0.9rem;
+    margin: 0;
+}
 /* ===== Skills ===== */
 .skills-grid {
     display: grid;
@@ -501,4 +610,147 @@ footer {
     .stats { flex-direction: column; gap: 15px; }
 
     .skills-grid { grid-template-columns: 1fr; }
+}
+/* ===== Scroll To Top ===== */
+#scrollTop {
+    position: fixed;
+    bottom: 30px;
+    right: 30px;
+    width: 45px;
+    height: 45px;
+    background-color: #238636;
+    color: #ffffff;
+    border: none;
+    border-radius: 50%;
+    font-size: 1.2rem;
+    cursor: pointer;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.3s, transform 0.3s;
+    z-index: 999;
+}
+
+#scrollTop.show {
+    opacity: 1;
+    visibility: visible;
+}
+
+#scrollTop:hover {
+    background-color: #2ea043;
+    transform: translateY(-3px);
+}
+/* ===== Theme Button ===== */
+#themeBtn {
+    background: transparent;
+    border: 1px solid #30363d;
+    border-radius: 8px;
+    color: #c9d1d9;
+    padding: 6px 12px;
+    cursor: pointer;
+    font-size: 1rem;
+    transition: border-color 0.3s;
+}
+
+#themeBtn:hover {
+    border-color: #58a6ff;
+}
+
+/* ===== Light Mode ===== */
+body.light {
+    background-color: #ffffff;
+    color: #24292f;
+}
+
+body.light nav {
+    background-color: #f6f8fa;
+    border-bottom: 1px solid #d0d7de;
+}
+
+body.light .skill-card,
+body.light .project-card,
+body.light .contact-icon {
+    background-color: #f6f8fa;
+    border-color: #d0d7de;
+}
+
+body.light h2 { color: #0969da; }
+body.light h3 { color: #0550ae; }
+body.light .logo { color: #0969da; }
+body.light .stat-number { color: #0969da; }
+body.light .skill-icon { background-color: #ffffff; }
+body.light footer { border-top-color: #d0d7de; }
+body.light .contact-form input,
+body.light .contact-form textarea {
+    background-color: #f6f8fa;
+    border-color: #d0d7de;
+    color: #24292f;
+}
+/* ===== Chatbot ===== */
+.chat-container {
+    background: #161b22;
+    border: 1px solid #30363d;
+    border-radius: 12px;
+    overflow: hidden;
+}
+
+.chat-messages {
+    height: 350px;
+    overflow-y: auto;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.chat-msg {
+    max-width: 75%;
+    padding: 12px 16px;
+    border-radius: 12px;
+    font-size: 0.95rem;
+    line-height: 1.6;
+}
+
+.chat-msg.bot {
+    background: #21262d;
+    color: #c9d1d9;
+    align-self: flex-start;
+    border-bottom-left-radius: 4px;
+}
+
+.chat-msg.user {
+    background: #238636;
+    color: #ffffff;
+    align-self: flex-end;
+    border-bottom-right-radius: 4px;
+}
+
+.chat-msg.typing {
+    background: #21262d;
+    color: #8b949e;
+    align-self: flex-start;
+}
+
+.chat-input-area {
+    display: flex;
+    gap: 10px;
+    padding: 16px;
+    border-top: 1px solid #30363d;
+    background: #0d1117;
+}
+
+.chat-input-area input {
+    flex: 1;
+    padding: 12px 16px;
+    background: #161b22;
+    border: 1px solid #30363d;
+    border-radius: 8px;
+    color: #c9d1d9;
+    font-size: 0.95rem;
+    outline: none;
+    font-family: inherit;
+    transition: border-color 0.3s;
+}
+
+.chat-input-area input:focus {
+    border-color: #58a6ff;
 }

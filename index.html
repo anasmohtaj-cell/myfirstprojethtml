@@ -5,6 +5,9 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Anas MOUHTAJ — Portfolio</title>
+     <!-- Google Font -->
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>👨‍💻</text></svg>">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="style.css">
 </head>
 
@@ -19,7 +22,9 @@
             <li><a href="#skills">Skills</a></li>
             <li><a href="#projects">Projects</a></li>
             <li><a href="#contact">Contact</a></li>
+            <li><a href="#chatbot">Chat</a></li>
         </ul>
+        <button id="themeBtn" onclick="toggleTheme()">🌙</button>
     </nav>
     <!-- ===== قسم الترحيب ===== -->
 <section id="home" class="hero">
@@ -29,12 +34,19 @@
             <h1 class="typing"></h1>
             <p class="tagline">Software Engineering Student</p>
             <a href="#contact" class="btn">Get in touch</a>
+            <a href="cv.pdf" download class="btn btn-outline">Download CV ↓</a>
         </div>
+         <!-- Social Media -->
+    <div class="social-links">
+        <a href="https://github.com/anasmohtaj-cell" target="_blank" class="social-btn">GitHub</a>
+        <a href="https://wa.me/212641354328" target="_blank" class="social-btn">WhatsApp</a>
+    </div>
         <div class="hero-image">
             <img src="photo1.jpeg" alt="Anas MOUHTAJ">
         </div>
     </div>
 </section>
+
     <!-- ===== من أنا ===== -->
 <section id="about">
     <h2>About Me</h2>
@@ -60,7 +72,31 @@
         </div>
     </div>
 </section>
+<!-- ===== Education ===== -->
+<section id="education">
+    <h2>Education</h2>
+    <div class="timeline">
 
+        <div class="timeline-item">
+            <div class="timeline-dot"></div>
+            <div class="timeline-content">
+                <span class="timeline-date">2025 — Present</span>
+                <h3>Software Engineering</h3>
+                <p>FSTE University — First Year Engineering STUDENT</p>
+            </div>
+        </div>
+
+        <div class="timeline-item">
+            <div class="timeline-dot"></div>
+            <div class="timeline-content">
+                <span class="timeline-date">2023</span>
+                <h3>DEUST - MIP</h3>
+                <p>FSTE University</p>
+            </div>
+        </div>
+
+    </div>
+</section>
     <!-- ===== المهارات ===== -->
 <section id="skills">
     <h2>My Skills</h2>
@@ -185,11 +221,28 @@
 
     </div>
 </section>
-
+<!-- ===== AI Chatbot ===== -->
+<section id="chatbot">
+    <h2>Chat with My Assistant 🤖</h2>
+    <div class="chat-container">
+        <div class="chat-messages" id="chatMessages">
+            <div class="chat-msg bot">
+                سلام! أنا المساعد ديال أنس. كيفاش نقدر نعاونك؟ 😊
+            </div>
+        </div>
+        <div class="chat-input-area">
+            <input type="text" id="chatInput" 
+                placeholder="كتب سؤالك هنا..." 
+                onkeypress="handleKey(event)">
+            <button class="btn" onclick="sendChat()">إرسال</button>
+        </div>
+    </div>
+</section>
     <!-- ===== الفوتر ===== -->
     <footer>
         <p>&copy; 2026 Anas MOUHTAJ. All rights reserved.</p>
     </footer>
+    <button id="scrollTop" onclick="scrollToTop()">↑</button>
 <script src="script.js"></script>
 </body>
 
